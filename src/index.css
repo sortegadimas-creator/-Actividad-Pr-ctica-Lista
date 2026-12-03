@@ -1,0 +1,417 @@
+/* Estilo: cuaderno cuadriculado de escuela */
+:root {
+  --papel: #fbfdff;
+  --cuadricula: #d3e2f6;
+  --tinta: #172554;
+  --lapiz: #55607a;
+  --margen: #e0525b;
+  --resaltador: #ffe14d;
+  --peligro: #b42330;
+  --peligro-fondo: #fdecee;
+  --linea: #c3d3ea;
+
+  --fuente-titulo: 'Bricolage Grotesque Variable', 'Trebuchet MS', sans-serif;
+  --fuente-texto: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+
+  font-family: var(--fuente-texto);
+  color: var(--tinta);
+  line-height: 1.55;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #eef4fc;
+  background-image:
+    linear-gradient(var(--cuadricula) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.6rem;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+/* ---------- Encabezado: portada del cuaderno ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--tinta);
+  color: var(--papel);
+  border-bottom: 4px solid var(--margen);
+}
+
+.logo {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+
+.nav-link {
+  color: var(--resaltador);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.nav-link:hover {
+  background: var(--resaltador);
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+/* ---------- Estructura ---------- */
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 4rem;
+}
+
+.container.narrow {
+  max-width: 460px;
+  padding-top: 4rem;
+}
+
+.card h1 {
+  font-size: 2.1rem;
+}
+
+.center {
+  text-align: center;
+}
+
+/* ---------- Hoja de cuaderno (con margen rojo) ---------- */
+.card {
+  position: relative;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  padding: 1.6rem 1.6rem 1.6rem 3.2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 0 var(--linea);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2.2rem;
+  width: 2px;
+  background: var(--margen);
+  opacity: 0.8;
+}
+
+.card p {
+  color: var(--lapiz);
+  margin: 0;
+}
+
+/* ---------- Landing ---------- */
+.hero {
+  padding: 1.5rem 0 2.5rem;
+  max-width: 640px;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: var(--lapiz);
+}
+
+.beneficios-titulo {
+  display: inline-block;
+  background: linear-gradient(transparent 55%, var(--resaltador) 55%);
+  padding: 0 0.25rem;
+}
+
+.beneficios {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+}
+
+.beneficio {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) 2fr;
+  gap: 0.5rem 1.5rem;
+  padding: 1.1rem 1.4rem;
+  border-bottom: 1px dashed var(--linea);
+}
+
+.beneficio:last-child {
+  border-bottom: none;
+}
+
+.beneficio h3,
+.beneficio p {
+  margin: 0;
+}
+
+.beneficio p {
+  color: var(--lapiz);
+}
+
+/* ---------- Formularios ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-top: 0.6rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.6rem 0.15rem;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--tinta);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--tinta);
+  border-radius: 0;
+}
+
+input::placeholder {
+  color: #8a94ab;
+}
+
+input:focus {
+  outline: none;
+  background: #fff9d6;
+  border-bottom-color: var(--margen);
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--papel);
+  background: var(--tinta);
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn:hover {
+  background: var(--resaltador);
+  color: var(--tinta);
+}
+
+.form .btn {
+  margin-top: 1.2rem;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--papel);
+  border-color: var(--papel);
+  padding: 0.45rem 1rem;
+}
+
+.btn-outline:hover {
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--peligro);
+  border: none;
+  border-bottom: 2px solid var(--peligro);
+  border-radius: 0;
+  padding: 0.15rem 0.1rem;
+  font-size: 0.95rem;
+}
+
+.btn-danger:hover {
+  background: var(--peligro);
+  color: var(--papel);
+}
+
+.link-back {
+  align-self: center;
+  margin-top: 0.9rem;
+  color: var(--lapiz);
+  font-size: 0.95rem;
+}
+
+.link-back:hover {
+  color: var(--tinta);
+}
+
+/* ---------- Errores ---------- */
+.error {
+  margin: 0.7rem 0 0;
+  padding: 0.55rem 0.8rem;
+  color: var(--peligro) !important;
+  background: var(--peligro-fondo);
+  border-left: 4px solid var(--peligro);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* ---------- Dashboard ---------- */
+.kpi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.kpi-label {
+  font-family: var(--fuente-titulo);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.kpi-value {
+  font-family: var(--fuente-titulo);
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 0 0.5rem;
+  background: linear-gradient(transparent 52%, var(--resaltador) 52%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  animation: resaltar 0.45s ease-out;
+}
+
+@keyframes resaltar {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+.task-form {
+  margin: 0.5rem 0 1.2rem;
+}
+
+.task-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.task-row .btn {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.tasks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.task-item span {
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  padding: 1rem 0;
+}
+
+/* ---------- 404 ---------- */
+.code-404 {
+  font-size: clamp(5rem, 18vw, 8rem);
+  margin: 0;
+  display: inline-block;
+  padding: 0 1rem;
+  background: linear-gradient(transparent 58%, var(--resaltador) 58%);
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 600px) {
+  .beneficio {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding-left: 2.6rem;
+  }
+
+  .card::before {
+    left: 1.7rem;
+  }
+
+  .task-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kpi-value {
+    font-size: 2.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kpi-value {
+    animation: none;
+  }
+
+  .btn {
+    transition: none;
+  }
+}
